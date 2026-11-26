@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jaya Beauty Parlour | Bridal, Nails, Hair &amp; Skin • Banashankari, Bengaluru</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF7F4;--bg2:#F4E9EA;--card:#fff;--ink:#1F1A1B;--muted:#6B5E62;--accent:#8A3B4F;--accent2:#6C2C3D;--gold:#C9A27A;--line:rgba(31,26,27,.12);--ease:cubic-bezier(.16,1,.3,1);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171213;--bg2:#241A1D;--card:#1F1719;--ink:#F6EEEA;--muted:#B6A7AC;--accent:#D98AA0;--accent2:#E9A6B8;--gold:#D9B48C;--line:rgba(246,238,234,.14)}}
+:root[data-theme="dark"]{--bg:#171213;--bg2:#241A1D;--card:#1F1719;--ink:#F6EEEA;--muted:#B6A7AC;--accent:#D98AA0;--accent2:#E9A6B8;--gold:#D9B48C;--line:rgba(246,238,234,.14)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(80px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1.1;margin:0}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.eyebrow{font-size:11px;letter-spacing:.26em;text-transform:uppercase;font-weight:600;color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:600 14px 'Plus Jakarta Sans',sans-serif;padding:14px 28px;border-radius:999px;background:var(--accent);color:#fff;position:relative;overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s var(--ease);box-shadow:0 12px 28px -10px var(--accent)}
+.btn:hover{transform:translateY(-3px)}
+.btn::after{content:'';position:absolute;top:0;left:-130%;width:60%;height:100%;background:linear-gradient(115deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-22deg);transition:left .8s var(--ease)}
+.btn:hover::after{left:150%}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.wa{background:#1F8A5B;box-shadow:none}
+/* preloader */
+#pre{position:fixed;inset:0;z-index:100;background:#6C2C3D;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .9s var(--ease);color:#E5C39C;text-align:center}
+#pre.out{transform:translateY(-100%)}
+#pre h1{font-size:clamp(56px,16vw,110px);letter-spacing:.3em;margin-right:-.3em;animation:rise .9s var(--ease) both}
+#pre p{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#FBF7F4;opacity:.75}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+#prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;background:linear-gradient(90deg,var(--accent),var(--gold));transform:scaleX(0);transform-origin:left}
+/* nav */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:49;background:var(--bg)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:10px}
+.logo{display:flex;flex-direction:column}
+.logo b{font:600 26px 'Cormorant Garamond',serif;letter-spacing:.3em;line-height:1}
+.logo small{font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-top:3px}
+nav.links{display:none;gap:26px;font-size:14px;font-weight:500}
+nav.links a:hover{color:var(--accent)}
+.right{display:flex;align-items:center;gap:8px}
+.lang{display:inline-flex;background:var(--bg2);border-radius:999px;padding:2px;font-size:12px;font-weight:600}
+.lang button{border:0;background:none;color:var(--ink);padding:6px 11px;border-radius:999px;cursor:pointer;font:inherit}
+.lang button.on{background:var(--accent);color:#fff}
+.nav .btn{padding:10px 18px;font-size:13px}
+@media(min-width:900px){nav.links{display:flex}}
+/* hero */
+.hero{position:relative;overflow:hidden;padding:44px 0 70px}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;animation:flt 7s ease-in-out infinite}
+@keyframes flt{50%{transform:translateY(-16px)}}
+.grid2{display:grid;gap:40px;align-items:center}
+@media(min-width:900px){.grid2{grid-template-columns:1.05fr 1fr}.hero{padding:80px 0 100px}}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--gold);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--accent)}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.hero h1{font-size:clamp(42px,9vw,72px);margin:18px 0 10px}
+.shimmer{font-style:italic;font-weight:600;background:linear-gradient(105deg,var(--accent) 15%,var(--gold) 45%,#E5C39C 52%,var(--accent) 82%);background-size:240% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 4.8s linear infinite;display:inline-block;transition:opacity .4s,transform .5s var(--ease)}
+.shimmer.out{opacity:0;transform:translateY(-30%)}
+@keyframes sh{to{background-position:240% center}}
+.hero p.sub{color:var(--muted);max-width:520px;font-size:16px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line);max-width:460px}
+.stats b{font:600 26px 'Cormorant Garamond',serif;color:var(--accent);display:block}
+.stats span{font-size:11.5px;color:var(--muted)}
+.collage{position:relative;min-height:440px;display:flex;align-items:center;justify-content:center}
+.ph{position:relative;overflow:hidden;border:4px solid var(--card);box-shadow:0 24px 60px -18px rgba(0,0,0,.25);display:flex;align-items:flex-end;padding:18px;color:#fff;font-family:'Cormorant Garamond',serif;font-size:24px}
+.ph svg{position:absolute;inset:0;width:100%;height:100%;opacity:.22}
+.ph.main{width:68%;aspect-ratio:4/5;border-radius:180px 180px 28px 28px;background:linear-gradient(160deg,#8A3B4F,#C9A27A);animation:flt 7s ease-in-out infinite}
+.ph.a{position:absolute;left:0;top:14px;width:34%;aspect-ratio:3/4;border-radius:999px;background:linear-gradient(160deg,#C9A27A,#F3E6E8);animation:flt 6s ease-in-out infinite reverse}
+.ph.b{position:absolute;right:0;bottom:10px;width:38%;aspect-ratio:1/1.1;border-radius:28px;background:linear-gradient(160deg,#6C2C3D,#D98AA0);animation:flt 8s ease-in-out infinite}
+.stamp{position:absolute;left:6px;bottom:20px;width:96px;height:96px;border-radius:50%;background:var(--card);border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--accent);z-index:3}
+.stamp svg{width:100%;height:100%;padding:4px;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stamp span{position:absolute;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center}
+/* marquee */
+.mq{overflow:hidden;padding:14px 0}
+.strip{background:var(--accent2);color:#E5C39C;padding:15px 0;transform:rotate(-.6deg) scale(1.02);overflow:hidden}
+.strip2{background:var(--bg2);border-block:1px solid var(--line);padding:12px 0;transform:rotate(.6deg) scale(1.02);overflow:hidden;margin-top:-4px}
+.track{display:flex;width:max-content;gap:40px;font:500 22px 'Cormorant Garamond',serif;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;animation:ml 34s linear infinite}
+.strip2 .track{font-style:italic;font-size:28px;letter-spacing:.08em;color:transparent;-webkit-text-stroke:1px var(--accent);animation-direction:reverse;animation-duration:40s}
+.track em{color:var(--gold);font-style:normal;-webkit-text-stroke:0}
+@keyframes ml{to{transform:translateX(-50%)}}
+/* sections */
+section{padding:72px 0}
+.head{text-align:center;max-width:620px;margin:0 auto 34px}
+.head h2{font-size:clamp(32px,6vw,52px);margin-top:10px}
+.head p{color:var(--muted);font-size:14.5px;margin-top:12px}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:30px}
+.tab{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:9px 18px;border-radius:999px;font:500 13px 'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:.3s}
+.tab.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.cards{display:grid;gap:18px}
+@media(min-width:700px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:26px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;transition:transform .5s var(--ease),box-shadow .5s var(--ease);animation:rise .6s var(--ease) both}
+.card:hover{transform:translateY(-6px);box-shadow:0 26px 50px -20px rgba(0,0,0,.25)}
+.card.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.chip{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--accent);background:var(--bg2);padding:4px 10px;border-radius:999px}
+.card h3{font-size:25px;margin:12px 0 8px}
+.card p{font-size:14px;color:var(--muted);margin:0}
+.card .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:16px;border-top:1px solid var(--line)}
+.card .row span{font-size:12px;color:var(--muted)}
+.sm{padding:9px 16px;font-size:12.5px;box-shadow:none}
+/* why + reviews */
+.why{background:var(--card)}
+.feat{display:grid;gap:16px}
+@media(min-width:800px){.feat{grid-template-columns:repeat(3,1fr)}}
+.f{background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:26px}
+.f b{display:block;font:600 24px 'Cormorant Garamond',serif;color:var(--accent);margin-bottom:6px}
+.f p{margin:0;font-size:14px;color:var(--muted)}
+.rev{background:var(--bg2);overflow:hidden}
+.rtrack{display:flex;gap:18px;width:max-content;animation:ml 40s linear infinite;padding:6px 0}
+.rev:hover .rtrack,.mq:hover .track{animation-play-state:paused}
+.r{width:320px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px}
+.r q{display:block;font:italic 500 19px/1.45 'Cormorant Garamond',serif;quotes:none}
+.r div{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;font-weight:600}
+.r small{display:block;color:var(--gold);letter-spacing:.2em;margin-bottom:8px}
+/* booking */
+.book{background:#1C1518;color:#F6EEEA;position:relative;overflow:hidden}
+.form{background:var(--bg);color:var(--ink);border-radius:28px;padding:26px;border:1px solid var(--gold)}
+.form h3{font-size:30px}
+label{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--muted);margin:14px 0 6px}
+input,select{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px 14px;font:14px 'Plus Jakarta Sans',sans-serif;outline:none}
+input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent)}
+.two{display:grid;gap:0 14px}
+@media(min-width:560px){.two{grid-template-columns:1fr 1fr}}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.slot{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 2px;border-radius:12px;font:500 12px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.slot.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chips span{background:var(--bg2);color:var(--accent);font-size:12px;font-weight:500;padding:6px 12px;border-radius:999px}
+.chips button{border:0;background:none;color:inherit;font-weight:700;cursor:pointer;margin-left:4px}
+.err{display:none;background:var(--bg2);color:var(--accent);font-size:12.5px;font-weight:500;padding:10px 14px;border-radius:12px;margin-top:14px}
+ul.tick{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px;font-size:14px;opacity:.9}
+ul.tick li::before{content:'✓';display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--accent2);color:#E5C39C;align-items:center;justify-content:center;font-size:12px;margin-right:10px}
+/* contact */
+.ct{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:30px}
+.ct p{margin:14px 0 0;color:var(--muted);font-size:14.5px}
+.ct p b{color:var(--ink);display:block}
+.ct a.l{color:var(--accent);font-weight:600}
+footer{background:#1C1518;color:rgba(246,238,234,.75);padding:40px 0 100px;text-align:center;font-size:13px}
+footer b{display:block;font:600 30px 'Cormorant Garamond',serif;letter-spacing:.3em;color:#E5C39C}
+footer a{margin:0 10px}
+/* floating */
+#bar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translate(-50%,140px);opacity:0;pointer-events:none;z-index:45;width:min(92%,640px);background:#1C1518;color:#F6EEEA;border:1px solid var(--gold);border-radius:999px;padding:10px 12px 10px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;transition:.5s var(--ease)}
+#bar.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+#bar b{background:var(--gold);color:#1C1518;border-radius:50%;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;margin-right:10px;font-size:13px}
+.fab{position:fixed;right:14px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:40;width:52px;height:52px;border-radius:50%;border:0;background:#1F8A5B;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px -6px rgba(0,0,0,.4)}
+.ph[data-art]{background-size:cover;background-position:center}
+.ph[data-art]::before{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(20,10,14,.55),transparent 55%)}
+.ph[data-art] span,.ph[data-art]{text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.film{overflow:hidden;padding:8px 0}
+.ftrack{display:flex;gap:16px;width:max-content;animation:ml 46s linear infinite;padding:0 8px}
+.ftrack.rev2{animation-direction:reverse;animation-duration:52s}
+.film:hover .ftrack{animation-play-state:paused}
+.fc{position:relative;flex:none;width:230px;aspect-ratio:4/4.8;border-radius:26px;overflow:hidden;background-size:cover;background-position:center;color:#fff;display:flex;align-items:flex-end;padding:16px;font:500 21px/1.1 'Cormorant Garamond',serif;transition:transform .5s var(--ease)}
+.fc::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(20,10,14,.65),transparent 55%)}
+.fc span{position:relative;z-index:1}
+.fc:hover{transform:translateY(-6px) scale(1.02)}
+@media(min-width:700px){.fc{width:290px}}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .85s var(--ease),transform .85s var(--ease)}
+.rv.v{opacity:1;transform:none}
+#toast{position:fixed;top:90px;left:50%;transform:translateX(-50%);z-index:70;background:#1C1518;color:#E5C39C;padding:10px 20px;border-radius:999px;font-size:13px;display:none}
+@media(prefers-reduced-motion:reduce){#pre{display:none}.track,.rtrack,.shimmer,.orb,.ph,.stamp svg{animation:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div id="pre"><h1>JAYA</h1><p>Beauty Parlour • Banashankari • Bengaluru</p></div>
+<div id="prog"></div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo"><b>JAYA</b><small data-i="sub">Beauty Parlour • Bengaluru</small></a>
+    <nav class="links">
+      <a href="#services" data-i="n1">Services</a><a href="#lookbook">Lookbook</a><a href="#why" data-i="n2">Why Jaya</a><a href="#reviews" data-i="n3">Reviews</a><a href="#book" data-i="n4">Book</a><a href="#contact" data-i="n5">Contact</a>
+    </nav>
+    <div class="right">
+      <div class="lang"><button id="bEn" class="on" onclick="setLang('en')">EN</button><button id="bKn" onclick="setLang('kn')">ಕನ್ನಡ</button></div>
+      <a class="btn" href="#book" data-i="book">Book Now</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding-bottom:70px">
+  <div class="orb" style="width:380px;height:380px;right:-120px;top:-100px;background:color-mix(in srgb,var(--gold) 30%,transparent)"></div>
+  <div class="orb" style="width:300px;height:300px;left:-100px;bottom:0;background:color-mix(in srgb,var(--accent) 18%,transparent)"></div>
+  <div class="wrap grid2" style="position:relative">
+    <div>
+      <span class="badge"><i></i><span data-i="badge">Banashankari’s Beauty Studio</span></span>
+      <h1><span data-i="h1">Timeless Beauty.</span><br><span class="shimmer" id="cyc">Bridal Makeup</span></h1>
+      <p class="sub" data-i="sub2">Bridal makeup, nail extensions, hair treatments and glowing facials, crafted with premium products and expert hands at Jaya Beauty Parlour, Banashankari.</p>
+      <div class="cta">
+        <a class="btn" href="#book" data-i="cta1">Book Your Appointment</a>
+        <a class="btn ghost" href="#services" data-i="cta2">Explore Services</a>
+      </div>
+      <div class="stats">
+        <div><b>4</b><span>Signature Studios</span></div>
+        <div><b>100%</b><span>Skin-Safe Materials</span></div>
+        <div><b>10 AM–8:30 PM</b><span>Open All 7 Days</span></div>
+      </div>
+    </div>
+    <div class="collage">
+      <div class="ph main" data-art="bridal"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="#fff" stroke-width=".6"/><circle cx="50" cy="50" r="26" fill="none" stroke="#fff" stroke-width=".6"/></svg><span style="position:relative">Bridal • Hair • Skin • Nails</span></div>
+      <div class="ph a" data-art="nails"></div>
+      <div class="ph b" data-art="hair"></div>
+      <a class="stamp" href="#book" aria-label="Book now">
+        <svg viewBox="0 0 120 120"><defs><path id="cp" d="M60,60 m-42,0 a42,42 0 1,1 84,0 a42,42 0 1,1 -84,0"/></defs><text fill="currentColor" font-size="9.6" font-weight="700" letter-spacing="2.4"><textPath href="#cp">JAYA BEAUTY PARLOUR • BOOK NOW •</textPath></text></svg>
+        <span>↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="mq" style="padding:6px 0">
+  <div class="strip"><div class="track" id="mt1"></div></div>
+  <div class="strip2"><div class="track" id="mt2"></div></div>
+</div>
+
+<section id="about"><div class="wrap grid2"><div class="rv"><span class="eyebrow">Who We Are</span><h2 style="font-size:clamp(32px,6vw,52px);margin:10px 0 14px">Your Neighbourhood Beauty Sanctuary in Banashankari</h2><p style="color:var(--muted)">Jaya Beauty Parlour blends warm Bengaluru hospitality with expert artistry. From South Indian bridal looks to gel nail extensions, silk hair treatments and radiance facials, every service is tailored to you, with hygienic tools and skin-safe products.</p><p style="color:var(--muted)">We believe in enhancing, not overpowering, so you leave feeling confident and effortlessly beautiful.</p><a class="btn" href="#services" style="margin-top:14px">Start Your Beauty Journey</a></div><div data-art="bridal2" class="ph rv" style="border-radius:180px 180px 28px 28px;min-height:380px;background:linear-gradient(160deg,#C9A27A,#8A3B4F)"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="#fff" stroke-width=".6"/></svg><span style="position:relative">Where Grace Meets Craft</span></div></div></section>
+<section style="background:var(--bg2)"><div class="wrap"><div class="head rv"><span class="eyebrow">What We Offer</span><h2>Four Studios, One Roof</h2></div><div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"><a href="#services" onclick="cat='Bridal & Makeup';draw()" data-art="bridal" class="ph rv" style="border-radius:26px;aspect-ratio:3/4;background:linear-gradient(160deg,#8A3B4F,#C9A27A)">Bridal & Makeup</a><a href="#services" onclick="cat='Nail Studio';draw()" data-art="nails" class="ph rv" style="border-radius:26px;aspect-ratio:3/4;background:linear-gradient(160deg,#C9A27A,#D98AA0)">Nail Studio</a><a href="#services" onclick="cat='Hair & Spa';draw()" data-art="hair" class="ph rv" style="border-radius:26px;aspect-ratio:3/4;background:linear-gradient(160deg,#6C2C3D,#D98AA0)">Hair & Spa</a><a href="#services" onclick="cat='Skin & Facials';draw()" data-art="skin" class="ph rv" style="border-radius:26px;aspect-ratio:3/4;background:linear-gradient(160deg,#D98AA0,#F3E6E8)">Skin & Facials</a></div></div></section>
+<section id="services" style="background:var(--card)">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow" data-i="se">What We Offer</span>
+      <h2 data-i="st">Services &amp; Appointment Builder</h2>
+      <p>Tap <b style="color:var(--accent)">+ Add</b> on the services you like, then book in one tap. Prices shown are starting estimates; bridal packages are tailored in consultation.</p>
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section id="lookbook" style="padding:64px 0;background:var(--bg)"><div class="wrap"><div class="head rv"><span class="eyebrow">Moving Lookbook</span><h2>Crafted at Jaya Beauty Parlour</h2><p>Sample visuals shown. Your own work photos will replace these.</p></div></div><div class="film"><div class="ftrack" id="fr1"></div></div><div class="film" style="margin-top:14px"><div class="ftrack rev2" id="fr2"></div></div></section>
+<section id="why">
+  <div class="wrap">
+    <div class="head rv"><span class="eyebrow">Why Choose Us</span><h2>The Jaya Standard of Beauty</h2><p>Quality, hygiene and personalised care, so every result looks natural and lasts.</p></div>
+    <div class="feat">
+      <div class="f rv"><b>Expert Artists</b><p>Trained bridal, nail, hair and skin professionals.</p></div>
+      <div class="f rv" style="transition-delay:.08s"><b>Premium, Skin-Safe Products</b><p>Trusted brands like MAC and Huda, with sterilised tools every visit.</p></div>
+      <div class="f rv" style="transition-delay:.16s"><b>Natural, Long-Lasting Results</b><p>Flawless finishes that enhance your natural beauty, never overpower it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" class="rev">
+  <div class="wrap"><div class="head rv"><span class="eyebrow">Client Love</span><h2>Adored Across South Bengaluru</h2></div></div>
+  <div class="rtrack" id="rt"></div>
+</section>
+
+<section id="book" class="book">
+  <div class="orb" style="width:340px;height:340px;right:-80px;top:-80px;background:color-mix(in srgb,#8A3B4F 45%,transparent)"></div>
+  <div class="wrap grid2" style="position:relative;grid-template-columns:1fr">
+    <style>@media(min-width:900px){#book .grid2{grid-template-columns:5fr 7fr!important}}</style>
+    <div class="rv">
+      <span class="eyebrow" style="color:#E5C39C">Reserve Your Visit</span>
+      <h2 style="font-size:clamp(34px,6vw,54px);margin-top:10px">Book Your <i style="color:#E5C39C">Jaya Glow</i> Session</h2>
+      <p style="opacity:.75;font-size:15px">Choose your services and a time. We generate your appointment pass and send it straight to our WhatsApp desk for confirmation.</p>
+      <ul class="tick"><li>Zero advance deposit for studio visits</li><li>Private bridal dressing &amp; saree draping lounge</li><li>Quick confirmation on WhatsApp</li></ul>
+    </div>
+    <form class="form rv" id="f" novalidate>
+      <h3 data-i="bt">Book an Appointment</h3>
+      <label>Selected Services</label>
+      <div class="chips" id="chips"></div>
+      <select id="add"></select>
+      <div class="two">
+        <div><label for="nm">Full Name *</label><input id="nm" placeholder="e.g., Kavya Rao"></div>
+        <div><label for="ph">Phone / WhatsApp *</label><input id="ph" type="tel" placeholder="98765 43210"></div>
+      </div>
+      <label for="dt">Preferred Date *</label><input id="dt" type="date">
+      <label>Time Slot *</label><div class="slots" id="slots"></div>
+      <label for="nt">Notes (optional)</label><input id="nt" placeholder="e.g., saree colour, nail shape, skin sensitivity">
+      <p class="err" id="err"></p>
+      <button class="btn" type="submit" style="width:100%;margin-top:20px" data-i="gen">Send Booking on WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap grid2">
+    <div class="ct rv">
+      <span class="eyebrow">Visit Our Parlour</span>
+      <h2 style="font-size:40px;margin-top:8px">Get In Touch</h2>
+      <p><b>Phone</b><a class="l" href="tel:+919876543210">+91 98765 43210</a></p>
+      <p><b>Instagram</b><a class="l" href="https://instagram.com" target="_blank" rel="noopener">@jayabeautyparlour.blr</a></p>
+      <p><b>Address</b>#18, 1st Floor, 80 Feet Road, Near BDA Complex, Banashankari 2nd Stage, Bengaluru 560070</p><p><b>Hours</b>Mon–Sun, 10:00 AM – 8:30 PM</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px">
+        <a class="btn wa" href="#" onclick="wa('Namaskara Jaya Beauty Parlour! I’d like to enquire about your services.');return false">WhatsApp Desk</a>
+        <a class="btn ghost" href="tel:+919876543210">Call Us</a><a class="btn ghost" target="_blank" rel="noopener" href="https://maps.google.com/?q=Banashankari+Bengaluru">Directions</a>
+      </div>
+    </div>
+    <div data-art="skin" class="ph rv" style="border-radius:28px;min-height:340px;background:linear-gradient(150deg,#6C2C3D,#C9A27A);font-size:32px;align-items:flex-end"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="#fff" stroke-width=".6"/><circle cx="50" cy="50" r="26" fill="none" stroke="#fff" stroke-width=".6"/></svg><span style="position:relative">Your private beauty haven.</span></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <b>JAYA</b>
+  <p>Jaya Beauty Parlour • Bridal • Nails • Hair • Skin • Banashankari, Bengaluru</p>
+  <p><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a><a href="#contact">Contact</a></p>
+  <p>© <span id="yr"></span> Jaya Beauty Parlour. All rights reserved.</p>
+</footer>
+
+<div id="bar"><div><b id="cnt">0</b><span style="font-size:14px">selected • Est. <b id="tot" style="background:none;color:var(--gold);width:auto;height:auto;margin:0;font-size:16px">₹0</b></span></div><div style="display:flex;gap:6px"><button class="btn ghost sm" style="color:#F6EEEA;border-color:rgba(255,255,255,.25)" onclick="sel=[];draw()">Clear</button><a class="btn sm" href="#book">Book Selected →</a></div></div>
+<button class="fab" aria-label="WhatsApp" onclick="wa('Namaskara Jaya Beauty Parlour! I’d like to enquire about your services.')"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163A11.9 11.9 0 010 11.9C0 5.3 5.34 0 11.9 0c3.18 0 6.17 1.24 8.41 3.49A11.8 11.8 0 0123.8 11.9c0 6.56-5.34 11.89-11.9 11.89-2 0-3.95-.5-5.69-1.45L.06 24zm6.6-3.8c1.68.99 3.28 1.59 5.39 1.59 5.45 0 9.89-4.43 9.89-9.88 0-5.46-4.42-9.89-9.88-9.89-5.45 0-9.89 4.43-9.89 9.88 0 2.23.65 3.89 1.75 5.63l-1 3.65 3.74-.98z"/></svg></button>
+<div id="toast"></div>
+
+<script>
+const CFG={wa:'919876543210',cats:['All','Bridal & Makeup','Nail Studio','Hair & Spa','Skin & Facials'],
+services:[
+{id:'b1',cat:'Bridal & Makeup',name:'Royal South Indian HD Bridal Makeup',time:'150 mins • ₹14,500',p:14500,d:'HD bridal makeup, traditional hairstyling, floral jadai setup and silk saree draping.'},
+{id:'b2',cat:'Bridal & Makeup',name:'Airbrush Bridal & Reception Suite',time:'180 mins • ₹19,500',p:19500,d:'Weightless, sweat-resistant airbrush finish with custom lashes and jewellery setting.'},
+{id:'b3',cat:'Bridal & Makeup',name:'Party & Engagement Glam',time:'90 mins • ₹4,500',p:4500,d:'Soft-glam makeup, blowout or curls, with saree or dupatta draping.'},
+{id:'n1',cat:'Nail Studio',name:'Korean Soft Gel Nail Extensions',time:'75 mins • ₹1,800',p:1800,d:'Feather-light full-cover extensions in almond, coffin or square with glossy gel colour.'},
+{id:'n2',cat:'Nail Studio',name:'Bridal 3D Pearl & Chrome Nail Art',time:'105 mins • ₹2,600',p:2600,d:'Bespoke bridal set with pearl glaze, delicate 3D florals and gold foil.'},
+{id:'n3',cat:'Nail Studio',name:'Russian Dry Manicure & Gel Polish',time:'55 mins • ₹1,100',p:1100,d:'Precise cuticle care with long-lasting, chip-resistant gel colour.'},
+{id:'h1',cat:'Hair & Spa',name:'Silk Keratin & Frizz-Control',time:'135 mins • ₹4,200',p:4200,d:'Formaldehyde-free smoothing for mirror shine and humidity protection.'},
+{id:'h2',cat:'Hair & Spa',name:'Argan Deep Repair Hair Spa',time:'60 mins • ₹1,350',p:1350,d:'Nourishing oil, warm steam and a tension-melting scalp massage.'},
+{id:'k1',cat:'Skin & Facials',name:'Korean Glass-Skin Hydra Facial',time:'70 mins • ₹2,800',p:2800,d:'Aqua cleansing, gentle extraction, hyaluronic infusion and LED glow therapy.'},
+{id:'k2',cat:'Skin & Facials',name:'24K Gold & Saffron Bridal Facial',time:'75 mins • ₹2,400',p:2400,d:'Brightening ritual with sculpting massage for pre-wedding radiance.'}],
+cyc:['Bridal Makeup','Nail Artistry','Hair Couture','Luxury Skincare'],
+mt1:['Bridal Makeup','HD & Airbrush','Gel Nail Extensions','Keratin & Hair Spa','Hydra Facial','Saree Draping'],
+mt2:['Jaya Beauty Parlour','Banashankari','Bridal Atelier','Russian Manicure','Radiance Facials'],
+rev:[{n:'Ananya Deshpande',s:'HD Bridal Makeup • Banashankari',t:'Jaya Beauty Parlour made my Muhurtham morning stress-free. My makeup looked like glowing natural skin even after 12 hours!'},{n:'Shruti Kulkarni',s:'Gel Extensions • Jayanagar',t:'The nail artistry here rivals top luxury studios. My pearl chrome nails lasted a full month without a single chip.'},{n:'Divya Hegde',s:'Keratin Treatment • Banashankari 2nd Stage',t:'My frizzy hair feels like pure silk now! They explained aftercare and used genuine salon-grade products.'}],
+slots:['10:30 AM','11:30 AM','01:00 PM','03:00 PM','05:00 PM','06:30 PM']};
+const TR={en:{sub:'Beauty Parlour • Bengaluru',n1:'Services',n2:'Why Jaya',n3:'Reviews',n4:'Book',n5:'Contact',book:'Book Now',badge:'Banashankari’s Beauty Studio',h1:'Timeless Beauty.',sub2:'Bridal makeup, nail extensions, hair treatments and glowing facials, crafted with premium products and expert hands at Jaya Beauty Parlour, Banashankari.',cta1:'Book Your Appointment',cta2:'Explore Services',se:'What We Offer',st:'Services & Appointment Builder',bt:'Book an Appointment',gen:'Send Booking on WhatsApp'},
+kn:{sub:'ಬ್ಯೂಟಿ ಪಾರ್ಲರ್ • ಬೆಂಗಳೂರು',n1:'ಸೇವೆಗಳು',n2:'ಏಕೆ ಜಯ',n3:'ವಿಮರ್ಶೆಗಳು',n4:'ಬುಕ್',n5:'ಸಂಪರ್ಕ',book:'ಬುಕ್ ಮಾಡಿ',badge:'ಬನಶಂಕರಿಯ ಬ್ಯೂಟಿ ಸ್ಟುಡಿಯೋ',h1:'ಕಾಲಾತೀತ ಸೌಂದರ್ಯ.',sub2:'ಬ್ರೈಡಲ್ ಮೇಕಪ್, ನೇಲ್ ಎಕ್ಸ್‌ಟೆನ್ಶನ್, ಹೇರ್ ಟ್ರೀಟ್‌ಮೆಂಟ್ ಮತ್ತು ಫೇಶಿಯಲ್ — ಜಯ ಬ್ಯೂಟಿ ಪಾರ್ಲರ್, ಬನಶಂಕರಿ.',cta1:'ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಬುಕ್ ಮಾಡಿ',cta2:'ಸೇವೆಗಳನ್ನು ನೋಡಿ',se:'ನಮ್ಮ ಸೇವೆಗಳು',st:'ಸೇವೆಗಳು ಮತ್ತು ಬುಕಿಂಗ್',bt:'ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಕಾಯ್ದಿರಿಸಿ',gen:'WhatsApp ನಲ್ಲಿ ಬುಕಿಂಗ್ ಕಳುಹಿಸಿ'}};
+let cat='All',sel=[],slot=CFG.slots[1],lang='en',ci=0;
+const $=id=>document.getElementById(id);
+function tabs(){$('tabs').innerHTML=CFG.cats.map(c=>`<button class="tab ${c===cat?'on':''}" onclick="cat='${c.replace(/'/g,'')}';draw()">${c}</button>`).join('')}
+function draw(){tabs();
+$('cards').innerHTML=CFG.services.filter(s=>cat==='All'||s.cat===cat).map((s,i)=>`<article class="card ${sel.includes(s.id)?'sel':''}" style="animation-delay:${i*.05}s"><div><span class="chip">${s.cat}</span><h3>${s.name}</h3><p>${s.d}</p></div><div class="row"><span>${s.time}</span><button class="btn sm" onclick="tg('${s.id}')">${sel.includes(s.id)?'✓ Added':'+ Add'}</button></div></article>`).join('');
+$('chips').innerHTML=sel.length?sel.map(id=>`<span>${nm(id)}<button type="button" onclick="tg('${id}')" aria-label="Remove">×</button></span>`).join(''):'<span style="background:none;color:var(--muted);padding:0;font-style:italic">No services added yet — pick below.</span>';
+$('cnt').textContent=sel.length;$('tot').textContent='₹'+sel.reduce((a,id)=>a+CFG.services.find(s=>s.id===id).p,0).toLocaleString('en-IN');$('bar').classList.toggle('show',sel.length>0)}
+const nm=id=>CFG.services.find(s=>s.id===id).name;
+function tg(id){sel=sel.includes(id)?sel.filter(x=>x!==id):[...sel,id];draw()}
+function setLang(l){lang=l;$('bEn').className=l==='en'?'on':'';$('bKn').className=l==='kn'?'on':'';document.querySelectorAll('[data-i]').forEach(e=>{const v=TR[l][e.dataset.i];if(v)e.textContent=v})}
+function wa(m){window.open('https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(m),'_blank','noopener,noreferrer')}
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
+function slotsDraw(){$('slots').innerHTML=CFG.slots.map(s=>`<button type="button" class="slot ${s===slot?'on':''}" onclick="slot='${s}';slotsDraw()">${s}</button>`).join('')}
+function strip(a,sep){const x=a.map(t=>`<span>${t} <em>${sep}</em></span>`).join('');return x+x+x+x}
+
+const PAL={bridal:['#8A3B4F','#E5C39C','#F3E6E8'],bridal2:['#6C2C3D','#C9A27A','#FBE9E7'],nails:['#D98AA0','#F3E6E8','#C9A27A'],hair:['#6C2C3D','#D98AA0','#E5C39C'],skin:['#E9B8C2','#FFF3EE','#C9A27A'],lash:['#3B2A2F','#C9A27A','#F3E6E8'],spa:['#C9A27A','#FBF7F4','#8A3B4F']};
+function art(k){const [a,b,c]=PAL[k]||PAL.bridal;let g='';
+if(k==='bridal'||k==='bridal2'){g=`<path d="M0 720 Q300 520 600 720Z" fill="${c}" opacity=".9"/><circle cx="300" cy="300" r="95" fill="#F2CBB0"/><path d="M190 330 Q300 80 410 330 Q330 250 190 330Z" fill="#2A1519"/><path d="M130 720 Q150 470 300 460 Q450 470 470 720Z" fill="${a}"/><path d="M215 470 Q300 560 385 470" fill="none" stroke="${b}" stroke-width="10"/><circle cx="300" cy="215" r="7" fill="${a}"/><path d="M120 120 Q300 -40 480 120 L520 720 L80 720Z" fill="${c}" opacity=".35"/>${[0,1,2,3,4].map(i=>`<circle cx="${190+i*55}" cy="${150-Math.abs(i-2)*14}" r="13" fill="${b}"/>`).join('')}`}
+else if(k==='nails'){g=[0,1,2,3,4].map(i=>{const x=70+i*100,h=300+(i%3)*50;return `<rect x="${x}" y="${720-h}" width="78" height="${h}" rx="39" fill="#F2CBB0"/><rect x="${x+8}" y="${720-h+14}" width="62" height="110" rx="31" fill="${i%2?b:c}" opacity=".95"/><ellipse cx="${x+27}" cy="${720-h+40}" rx="8" ry="26" fill="#fff" opacity=".5"/>`}).join('')+`<circle cx="470" cy="120" r="46" fill="${c}" opacity=".35"/>`}
+else if(k==='hair'){g=[0,1,2,3,4,5,6].map(i=>`<path d="M${60+i*80} -20 C${i%2?-30:130+i*80} 200 ${i%2?170+i*80:20} 420 ${60+i*80} 740" fill="none" stroke="${i%2?b:c}" stroke-width="34" stroke-linecap="round" opacity=".85"/>`).join('')}
+else{g=`<circle cx="300" cy="320" r="190" fill="${b}" opacity=".6"/><circle cx="300" cy="320" r="120" fill="${c}" opacity=".55"/><path d="M300 150 C370 260 400 310 300 400 C200 310 230 260 300 150Z" fill="${a}"/><ellipse cx="270" cy="300" rx="14" ry="34" fill="#fff" opacity=".5"/>${[0,1,2].map(i=>`<circle cx="${130+i*170}" cy="${600+(i%2)*40}" r="${34-i*6}" fill="${c}" opacity=".6"/>`).join('')}`}
+const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${c}"/></linearGradient></defs><rect width="600" height="720" fill="url(#g)"/>${g}</svg>`;
+return 'url("data:image/svg+xml,'+encodeURIComponent(svg)+'")'}
+function film(el,items){const h=items.map(([k,t])=>`<div class="fc" style="background-image:${art(k)}"><span>${t}</span></div>`).join('');el.innerHTML=h+h}
+document.addEventListener('DOMContentLoaded',()=>{
+document.querySelectorAll("[data-art]").forEach(e=>e.style.backgroundImage=art(e.dataset.art));
+film($("fr1"),[["bridal","Royal Muhurtham Bridal"],["nails","Rose Pearl Chrome Nails"],["hair","Silk Keratin Waves"],["skin","Glass-Skin Hydra Glow"],["bridal2","Reception Airbrush"]]);
+film($("fr2"),[["nails","Micro French Extensions"],["skin","24K Gold Facial"],["hair","Velvet Blowout"],["bridal","Engagement Glam"],["nails","Festive 3D Nail Art"]]);
+setTimeout(()=>{$('pre').classList.add('out');setTimeout(()=>$('pre').style.display='none',900)},1100);
+$('mt1').innerHTML=strip(CFG.mt1,'✦');$('mt2').innerHTML=strip(CFG.mt2,'❖');
+$('rt').innerHTML=(h=>h+h)(CFG.rev.map(r=>`<article class="r"><small>★★★★★</small><q>“${r.t}”</q><div>${r.n}<span style="display:block;font-weight:400;color:var(--muted);font-size:12px">${r.s}</span></div></article>`).join(''));
+$('add').innerHTML='<option value="">+ Add a service…</option>'+CFG.services.map(s=>`<option value="${s.id}">${s.name}</option>`).join('');
+$('add').onchange=e=>{if(e.target.value&&!sel.includes(e.target.value))tg(e.target.value);e.target.value=''};
+const d=new Date(),ds=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;$('dt').min=ds;$('dt').value=ds;
+$('yr').textContent=d.getFullYear();slotsDraw();draw();
+const cy=$('cyc');setInterval(()=>{cy.classList.add('out');setTimeout(()=>{ci=(ci+1)%CFG.cyc.length;cy.textContent=CFG.cyc[ci];cy.classList.remove('out')},420)},2800);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const pg=$('prog');addEventListener('scroll',()=>{const m=document.documentElement.scrollHeight-innerHeight;pg.style.transform=`scaleX(${m>0?scrollY/m:0})`},{passive:true});
+$('f').addEventListener('submit',e=>{e.preventDefault();const er=$('err');er.style.display='none';const n=$('nm').value.trim(),p=$('ph').value.trim();
+const bad=m=>{er.textContent=m;er.style.display='block'};
+if(!sel.length)return bad('Please add at least one service.');if(n.length<2)return bad('Please enter your full name.');if(p.replace(/\D/g,'').length<10)return bad('Please enter a valid 10-digit phone number.');if(!$('dt').value)return bad('Please choose a date.');
+const id='JBP-'+Math.floor(100000+Math.random()*900000);
+const dt=new Date($('dt').value+'T00:00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+wa(['Namaskara Jaya Beauty Parlour! ✨','Appointment request • '+id,'• Name: '+n,'• Phone: '+p,'• Date & Time: '+dt+' at '+slot,'• Services: '+sel.map(nm).join(', '),$('nt').value.trim()?'• Notes: '+$('nt').value.trim():'','Please confirm my slot!'].filter(Boolean).join('\n'));
+toast('Opening WhatsApp — pass '+id)})});
+</script>
+</body>
+</html>
